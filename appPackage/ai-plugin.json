@@ -1,0 +1,55 @@
+{
+    "$schema": "https://aka.ms/json-schemas/copilot-extensions/v2.1/plugin.schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "student-agent",
+    "description_for_human": "KU Leuven campus info agent - restaurants en faciliteiten",
+    "contact_email": "publisher-email@example.com",
+    "namespace": "studentagent",
+    "functions": [
+        {
+            "name": "student_get_campus_info",
+            "description": "Haal informatie op over een campusfaciliteit.\n\nBeschikbare faciliteiten: library, sporthal, parking, printer.\nRetourneert openingsuren, beschikbaarheid en status.\n\nArgs:\n  - facility (string): Naam van de faciliteit (bijv. \"library\")\n\nReturns:\n  Status en informatie over de faciliteit.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "facility": {
+                        "type": "string",
+                        "description": "Faciliteit: 'library', 'sporthal', 'parking', 'printer'"
+                    }
+                },
+                "required": [
+                    "facility"
+                ]
+            }
+        },
+        {
+            "name": "student_get_restaurant_menu",
+            "description": "Haal het dagmenu op voor een KU Leuven restaurant.\n\nBeschikbare restaurants: alma, gasthuisberg, camino.\nRetourneert het menu met prijzen.\n\nArgs:\n  - restaurant (string): Naam van het restaurant (bijv. \"alma\")\n\nReturns:\n  Menu items en prijs als tekst, of een foutmelding als het restaurant niet gevonden is.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "restaurant": {
+                        "type": "string",
+                        "description": "Restaurant naam, bijv. 'alma', 'gasthuisberg', 'camino'"
+                    }
+                },
+                "required": [
+                    "restaurant"
+                ]
+            }
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "RemoteMCPServer",
+            "spec": {
+                "url": "https://3xqvxvgz-3000.euw.devtunnels.ms/mcp",
+                "enable_dynamic_discovery": false
+            },
+            "run_for_functions": [
+                "student_get_campus_info",
+                "student_get_restaurant_menu"
+            ]
+        }
+    ]
+}
